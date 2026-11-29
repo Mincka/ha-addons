@@ -48,6 +48,7 @@ profile chromium flags=(attach_disconnected,mediate_deleted) {
   capability audit_write,
   # Added for the Chromium sandbox (SYS_ADMIN is granted via config privileged):
   capability sys_admin,     # build/enter sandbox namespaces, mount
+  capability net_admin,     # Bubblewrap configures loopback in its private network namespace
   capability sys_ptrace,    # crashpad handler / zygote
   capability ipc_lock,      # shared memory / mlock
 
