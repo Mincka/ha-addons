@@ -1,5 +1,11 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 1.8.1
+
+- Fixed Chromium crashing and restarting when a page opens the file picker
+  (e.g. an upload field), by allowing `net_admin` in the AppArmor profile so
+  that GTK's sandboxed image loader can start (#148, thanks @thomasgregg).
+
 ## 1.8.0
 
 - Base image update: jlesage/docker-chromium to v26.11.4
