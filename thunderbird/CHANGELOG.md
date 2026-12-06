@@ -1,5 +1,16 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 1.3.0
+
+- Base image update: jlesage/docker-thunderbird to v26.12.1
+  - v26.12.1:
+    - Updated Thunderbird to version 161.0-r0.
+    - Updated baseimage to version 4.15.3:
+      - Fixed web interface failing with an error when the browser reclaims an idle H.264 decoder.
+      - Fixed web interface not painting the newest decoded full-screen frame.
+      - Fixed web interface failing with an error when the browser window is resized.
+      - The underlying distro packages have been updated to get all security updates.
+
 ## 1.2.0
 
 - Base image update: jlesage/docker-thunderbird to v26.11.2
