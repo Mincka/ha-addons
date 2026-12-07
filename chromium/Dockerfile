@@ -1,4 +1,4 @@
-FROM jlesage/chromium:v26.11.4
+FROM jlesage/chromium:v26.12.1
 
 LABEL \
   org.opencontainers.image.title="Chromium Home Assistant Add-on" \
