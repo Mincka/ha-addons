@@ -5,12 +5,13 @@
 # The profile name MUST match the add-on slug ("firefox"), otherwise the
 # Supervisor cannot load it.
 #
-# Firefox runs as an unprivileged user (the profile remap happens at init) and
-# does not need the SYS_ADMIN capability, so this profile is tighter than the
+# Firefox runs as an unprivileged user (the profile remap happens at init).
+# Since Firefox 160 its content sandbox creates a user namespace, so it needs
+# the SYS_ADMIN capability. This profile is otherwise tighter than the
 # Chromium one: it grants only Docker's default capability set plus sys_ptrace
-# (the crash reporter). File access is left broad because the s6 init and a
-# browser touch files all over the image; the hardening is in the capability
-# restriction and the denials below.
+# (the crash reporter) and sys_admin (the content sandbox). File access is
+# left broad because the s6 init and a browser touch files all over the image;
+# the hardening is in the capability restriction and the denials below.
 #
 # NOTE: this cannot be validated in CI (the build host has no AppArmor LSM). If
 # the add-on fails to start, inspect the host log for the denial
@@ -24,8 +25,9 @@ profile firefox flags=(attach_disconnected,mediate_deleted) {
   network,
 
   # Capabilities — Docker's default set (present in every add-on container)
-  # plus sys_ptrace for the crash reporter. Notably this does NOT grant
-  # sys_admin, sys_module, sys_rawio, etc.
+  # plus sys_ptrace for the crash reporter and sys_admin for the Firefox 160
+  # content sandbox (user namespaces). Notably this does NOT grant sys_module,
+  # sys_rawio, etc.
   capability setuid,        # init drops privileges to the app user
   capability setgid,
   capability setpcap,       # init drops capabilities
@@ -41,6 +43,7 @@ profile firefox flags=(attach_disconnected,mediate_deleted) {
   capability net_raw,
   capability audit_write,
   capability sys_ptrace,    # Firefox crash reporter
+  capability sys_admin,     # Firefox content sandbox: user namespaces
 
   # Firefox's content sandbox sets up private mounts inside a namespace.
   mount,
