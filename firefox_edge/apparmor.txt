@@ -9,6 +9,8 @@
 # unprivileged user. It additionally runs `apk update && apk upgrade` at init
 # (as root, via a cont-init.d script) to pull the latest Firefox from Alpine
 # edge; that package operation relies on the broad file access below.
+# Since Firefox 160 the content sandbox creates a user namespace, so this
+# variant also needs the SYS_ADMIN capability.
 #
 # NOTE: this cannot be validated in CI (the build host has no AppArmor LSM). If
 # the add-on fails to start, inspect the host log for the denial
@@ -22,8 +24,9 @@ profile firefox_edge flags=(attach_disconnected,mediate_deleted) {
   network,
 
   # Capabilities — Docker's default set (present in every add-on container)
-  # plus sys_ptrace for the crash reporter. This does NOT grant sys_admin,
-  # sys_module, sys_rawio, etc.
+  # plus sys_ptrace for the crash reporter and sys_admin for the Firefox 160
+  # content sandbox (user namespaces). Notably this does NOT grant sys_module,
+  # sys_rawio, etc.
   capability setuid,        # init drops privileges to the app user
   capability setgid,
   capability setpcap,       # init drops capabilities
@@ -39,6 +42,7 @@ profile firefox_edge flags=(attach_disconnected,mediate_deleted) {
   capability net_raw,
   capability audit_write,
   capability sys_ptrace,    # Firefox crash reporter
+  capability sys_admin,     # Firefox content sandbox: user namespaces
 
   # Firefox's content sandbox sets up private mounts inside a namespace.
   mount,
