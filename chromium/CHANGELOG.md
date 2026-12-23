@@ -1,5 +1,13 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 1.10.0
+
+- Base image update: jlesage/docker-chromium to v26.12.2
+  - v26.12.2:
+    - Updated Chromium to version 159.0.8154.58-r0.
+    - Updated baseimage to version 4.15.4:
+      - The underlying distro packages have been updated to get all security updates.
+
 ## 1.9.0
 
 - Base image update: jlesage/docker-chromium to v26.12.1
