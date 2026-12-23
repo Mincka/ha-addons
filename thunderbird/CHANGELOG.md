@@ -1,5 +1,12 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 1.3.1
+
+- Base image update: jlesage/docker-thunderbird to v26.12.2
+  - v26.12.2:
+    - Updated baseimage to version 4.15.4:
+      - The underlying distro packages have been updated to get all security updates.
+
 ## 1.3.0
 
 - Base image update: jlesage/docker-thunderbird to v26.12.1
