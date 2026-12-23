@@ -1,5 +1,21 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 1.16.0
+
+- Base image update: jlesage/docker-firefox to v26.12.2
+  - v26.12.2:
+    - Default configuration now disables the ability to detach a tab.
+    - Pop-ups now open as tabs instead of new windows.
+    - Updated baseimage to version 4.15.4:
+      - Updated distro packages to pick up security updates.
+  - v26.12.1:
+    - Updated Firefox to version 161.0.1-r0.
+    - Updated baseimage to version 4.15.3:
+      - Fixed web interface errors when the browser reclaims an idle H.264 decoder.
+      - Fixed web interface errors when the browser window is resized.
+      - Fixed web interface not painting the newest full-screen frame.
+    - Updated distro packages to pick up security updates.
+
 ## 1.15.0
 
 - Base image update: jlesage/docker-firefox to v26.11.3
